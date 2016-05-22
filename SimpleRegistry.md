@@ -10,21 +10,22 @@ I just feel tired to write something and then edit the code in Mod class or prox
 To overcome that, I create this. 
 
 This module located at 
-> api.simplelib.registry
+    
+    api.simplelib.registry
 
 
 # The annotations
 * ModComponent: this annotation could register Block and Item.*
 
-> @ModComponent
+    @ModComponent
 
-> class TestBlock extends Block{/*cotent*/}
+    class TestBlock extends Block{/*cotent*/}
 
 You can allocate a specific name for this block by filling the argument of ModComponent.
 
-> @ModComponent(name = "test")
+    @ModComponent(name = "test")
 
-> class TestBlock extends Block{/*cotent*/}
+    class TestBlock extends Block{/*cotent*/}
 
 In this case, its register name and unlocalized name will be "test".
 Otherwise, if you not filling it, it will be "test_block".
@@ -35,22 +36,22 @@ We will use the getSimpleName() method, insert "_" before the upper letter, and 
 
 This annotation is used to register the event handler -- the class using @SubscribeEvent to handle event.
 
-> @ModHandler
+    @ModHandler
 
-> class TestHandler
+    class TestHandler
 
-> {
+    {
 
->     @SubscribeEvent
+      @SubscribeEvent
 
->     public void onPlayerTick(PlayerTickEvent event) {...}
+      public void onPlayerTick(PlayerTickEvent event) {...}
 
-> }
+    }
 
 In this case, it will register this class to MinecraftForge.EVENT_BUS.
 To trigger the target bus, fill the argument of it.
 
-> @ModHandler({Type.Forge, Type.Terrain})
+     @ModHandler({Type.Forge, Type.Terrain})
 
 In this case, it will register to both MinecraftForge.EVENT_BUS and MinecraftForge.TERRAIN_GEN_BUS.
 
